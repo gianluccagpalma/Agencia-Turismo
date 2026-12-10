@@ -1,0 +1,22 @@
+@page
+@model AgenciaTurismo.Web.Pages_Cidades.IndexModel
+@{ ViewData["Title"] = "Cidades de destino"; }
+<h1>Cidades de destino</h1>
+<p><a asp-page="Create">Cadastrar cidade</a></p>
+<table>
+    <thead><tr><th>Cidade</th><th>País</th><th>Ações</th></tr></thead>
+    <tbody>
+    @foreach (var cidade in Model.CidadeDestino)
+    {
+        <tr>
+            <td>@cidade.Nome</td>
+            <td>@cidade.PaisDestino?.Nome</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@cidade.Id">Editar</a>
+                <a asp-page="Details" asp-route-id="@cidade.Id">Detalhes</a>
+                <a asp-page="Delete" asp-route-id="@cidade.Id">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

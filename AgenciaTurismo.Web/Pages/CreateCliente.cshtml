@@ -1,0 +1,15 @@
+@page
+@model AgenciaTurismo.Web.Pages.CreateClienteModel
+@{
+    ViewData["Title"] = "Cadastrar cliente";
+}
+<h1>Cadastrar cliente</h1>
+<form method="post">
+    <label asp-for="Cliente.Nome">Nome</label>
+    <input asp-for="Cliente.Nome" autocomplete="name" minlength="3" maxlength="100" required />
+    <span asp-validation-for="Cliente.Nome"></span>
+    <label asp-for="Cliente.Email">E-mail</label>
+    <input asp-for="Cliente.Email" autocomplete="email" required />
+    <span asp-validation-for="Cliente.Email"></span>
+    <button type="submit">Cadastrar cliente</button>
+</form>

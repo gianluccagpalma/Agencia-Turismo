@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    background: #f6f8f5;
+    color: #193e36;
+    font-family: "Segoe UI", sans-serif;
+}
+
+main {
+    max-width: 42rem;
+    margin: clamp(2rem, 8vh, 5rem) auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.75rem);
+    line-height: 1.1;
+}
+
+p {
+    color: #40594f;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+a { color: #146656; }
+h1 { margin: 1rem 0; }
+h2 { margin-top: 2rem; }
+
+.atalhos, form {
+    display: grid;
+    gap: .65rem;
+    justify-items: start;
+}
+
+form, section, .atalhos {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid #c9d8d0;
+    border-radius: .6rem;
+}
+
+section h2 { margin-top: 0; }
+label, dt { font-weight: 600; }
+input, select, button { font: inherit; padding: .5rem .75rem; }
+button { background: #205b4e; color: white; border: 0; border-radius: .3rem; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #b15b1f; outline-offset: 3px; }
+.field-validation-error { color: #933c25; }
+.field-validation-valid { display: none; }
+dd { margin: .2rem 0 .9rem; font-variant-numeric: tabular-nums; }
+.operacoes { padding-left: 1.3rem; line-height: 1.65; }
+textarea { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
+.nota { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.validation-summary-errors { color: #933c25; }
+.sessao { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; }
+.sessao span { margin-left: auto; }
+.aviso { padding: .8rem 1rem; border-left: .3rem solid; }
+.success { color: #155b42; background: #e1f2e8; }
+.danger { color: #933c25; background: #fcebe5; }
+fieldset { display: grid; gap: .4rem; border: 1px solid #c9d8d0; }
+input, select, fieldset { min-width: 0; max-width: 100%; box-sizing: border-box; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .75rem .5rem; border-bottom: 1px solid #c9d8d0; text-align: left; overflow-wrap: anywhere; }
+td a { display: inline-block; margin: .15rem .4rem .15rem 0; }
+

@@ -1,0 +1,48 @@
+@page
+@model AgenciaTurismo.Web.Pages.CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Pacotes turísticos";
+    var pacotes = Model.Pacotes;
+}
+<h1>Pacotes turísticos</h1>
+<form method="post">
+    <label asp-for="Nome">Nome do pacote</label>
+    <input asp-for="Nome" minlength="3" maxlength="100" required />
+    <span asp-validation-for="Nome"></span>
+    <label asp-for="DataInicio">Data de saída</label>
+    <input asp-for="DataInicio" type="date" required />
+    <span asp-validation-for="DataInicio"></span>
+    <label asp-for="CapacidadeMaxima">Número de vagas</label>
+    <input asp-for="CapacidadeMaxima" type="number" min="1" required />
+    <span asp-validation-for="CapacidadeMaxima"></span>
+    <label asp-for="Preco">Preço da diária (R$)</label>
+    <input asp-for="Preco" type="number" min="0.01" step="0.01" required />
+    <span asp-validation-for="Preco"></span>
+    <fieldset>
+        <legend>Destinos do pacote</legend>
+        @foreach (var cidade in Model.Cidades)
+        {
+            <label>
+                <input type="checkbox" name="CidadesSelecionadas" value="@cidade.Id"
+                       checked="@Model.CidadesSelecionadas.Contains(cidade.Id)" />
+                @cidade.Nome · @cidade.PaisDestino?.Nome
+            </label>
+        }
+        <span asp-validation-for="CidadesSelecionadas"></span>
+    </fieldset>
+    <button type="submit">Cadastrar pacote</button>
+</form>
+<h2>Pacotes cadastrados</h2>
+@if (pacotes.Count == 0)
+{
+    <p>O primeiro pacote cadastrado aparecerá aqui.</p>
+}
+else
+{
+    <ul>
+    @foreach (var pacote in pacotes)
+    {
+        <li><a asp-page="/PacoteTuristicoDetails" asp-route-id="@pacote.Id">@pacote.Titulo</a> · @pacote.DataInicio.ToString("dd/MM/yyyy")</li>
+    }
+    </ul>
+}

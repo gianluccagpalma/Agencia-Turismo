@@ -1,0 +1,30 @@
+@page
+@model AgenciaTurismo.Web.Pages.PrecosModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Simular preço do pacote";
+    var brasil = CultureInfo.GetCultureInfo("pt-BR");
+}
+<a asp-page="/Index">Voltar ao início</a>
+<h1>Simular preço do pacote</h1>
+<form method="post" asp-page-handler="Calcular">
+    <label asp-for="Diaria">Preço da diária (R$)</label>
+    <input asp-for="Diaria" type="number" lang="pt-BR" min="0.01" max="21474836.47" step="0.01" required />
+    <span asp-validation-for="Diaria"></span>
+    <label asp-for="Dias">Quantidade de diárias</label>
+    <input asp-for="Dias" type="number" min="1" step="1" required />
+    <span asp-validation-for="Dias"></span>
+    <button type="submit">Calcular</button>
+</form>
+@if (Model.DiariaComDesconto is decimal diariaComDesconto)
+{
+    <section aria-label="Resultado do cálculo">
+        <h2>Resultado</h2>
+        <dl>
+            <dt>Diária com 10% de desconto</dt>
+            <dd>@diariaComDesconto.ToString("C2", brasil)</dd>
+            <dt>Total da reserva com a diária informada</dt>
+            <dd>@Model.TotalReserva.ToString("C2", brasil)</dd>
+        </dl>
+    </section>
+}

@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model AgenciaTurismo.Web.Pages_Cidades.EditModel
+@{ ViewData["Title"] = "Editar cidade"; }
+<h1>Editar cidade</h1>
+<form method="post">
+    <input type="hidden" asp-for="CidadeDestino.Id" />
+    <label asp-for="CidadeDestino.Nome"></label>
+    <input asp-for="CidadeDestino.Nome" required />
+    <span asp-validation-for="CidadeDestino.Nome"></span>
+    <label asp-for="CidadeDestino.PaisDestinoId"></label>
+    <select asp-for="CidadeDestino.PaisDestinoId" asp-items="ViewBag.PaisDestinoId"></select>
+    <span asp-validation-for="CidadeDestino.PaisDestinoId"></span>
+    <button type="submit">Salvar</button>
+    <a asp-page="Index">Voltar à lista</a>
+</form>
+

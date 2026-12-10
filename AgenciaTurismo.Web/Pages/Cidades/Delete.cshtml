@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model AgenciaTurismo.Web.Pages_Cidades.DeleteModel
+@{ ViewData["Title"] = "Excluir cidade"; }
+<h1>Excluir cidade</h1>
+<p>Deseja excluir @Model.CidadeDestino.Nome, @Model.CidadeDestino.PaisDestino?.Nome?</p>
+<form method="post">
+    <button type="submit">Confirmar exclusão</button>
+    <a asp-page="Index">Cancelar</a>
+</form>

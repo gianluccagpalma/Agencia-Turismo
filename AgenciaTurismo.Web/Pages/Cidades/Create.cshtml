@@ -1,0 +1,17 @@
+@page
+@model AgenciaTurismo.Web.Pages_Cidades.CreateModel
+@{ ViewData["Title"] = "Cadastrar cidade"; }
+<h1>Cadastrar cidade</h1>
+<form method="post">
+    <label asp-for="CidadeDestino.Nome"></label>
+    <input asp-for="CidadeDestino.Nome" required />
+    <span asp-validation-for="CidadeDestino.Nome"></span>
+    <label asp-for="CidadeDestino.PaisDestinoId"></label>
+    <select asp-for="CidadeDestino.PaisDestinoId" asp-items="ViewBag.PaisDestinoId">
+        <option value="">Selecione um país</option>
+    </select>
+    <span asp-validation-for="CidadeDestino.PaisDestinoId"></span>
+    <button type="submit">Salvar</button>
+    <a asp-page="Index">Voltar à lista</a>
+</form>
+

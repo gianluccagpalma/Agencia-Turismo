@@ -1,0 +1,38 @@
+@page
+@model AgenciaTurismo.Web.Pages.CreateReservaModel
+@{
+    ViewData["Title"] = "Cadastrar reserva";
+    var pacotes = Model.Pacotes;
+}
+<h1>Cadastrar reserva</h1>
+<p>Use o e-mail de um <a asp-page="/CreateCliente">cliente cadastrado</a> e escolha um <a asp-page="/CreatePacoteTuristico">pacote turístico</a>.</p>
+<form method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="EmailCliente">E-mail do cliente</label>
+    <input asp-for="EmailCliente" autocomplete="email" minlength="3" required />
+    <span asp-validation-for="EmailCliente"></span>
+    <label asp-for="PacoteId">Pacote</label>
+    <select asp-for="PacoteId" required>
+        <option value="">Selecione um pacote</option>
+        @foreach (var pacote in pacotes)
+        {
+            <option value="@pacote.Id">@pacote.Titulo · @pacote.DataInicio.ToString("dd/MM/yyyy") · Vagas: @pacote.VagasDisponiveis</option>
+        }
+    </select>
+    <span asp-validation-for="PacoteId"></span>
+    <label asp-for="QuantidadeDiarias">Quantidade de diárias</label>
+    <input asp-for="QuantidadeDiarias" type="number" min="1" required />
+    <span asp-validation-for="QuantidadeDiarias"></span>
+    @if (pacotes.Count == 0)
+    {
+        <p>Cadastre o primeiro pacote para abrir as reservas.</p>
+    }
+    <button type="submit" disabled="@(pacotes.Count == 0)">Confirmar reserva</button>
+</form>
+<h2>Últimas operações em memória</h2>
+<ul class="operacoes">
+    @foreach (string linha in Model.Operacoes)
+    {
+        <li>@linha</li>
+    }
+</ul>

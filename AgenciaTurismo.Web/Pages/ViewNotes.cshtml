@@ -1,0 +1,34 @@
+@page
+@model AgenciaTurismo.Web.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Anotações da agência";
+    var arquivos = Model.Arquivos;
+}
+<h1>Anotações da agência</h1>
+<form method="post">
+    <label asp-for="Texto">Nova anotação</label>
+    <textarea asp-for="Texto" rows="4" required></textarea>
+    <span asp-validation-for="Texto"></span>
+    <button type="submit">Salvar anotação</button>
+</form>
+<h2>Arquivos de notas</h2>
+@if (arquivos.Count == 0)
+{
+    <p>A primeira anotação salva aparecerá aqui.</p>
+}
+else
+{
+    <ul>
+    @foreach (string arquivo in arquivos)
+    {
+        <li><a asp-page="/ViewNotes" asp-route-arquivo="@arquivo">@arquivo</a></li>
+    }
+    </ul>
+}
+@if (Model.ArquivoSelecionado != null)
+{
+    <section>
+        <h2>@Model.ArquivoSelecionado</h2>
+        <pre class="nota">@Model.Conteudo</pre>
+    </section>
+}

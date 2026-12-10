@@ -1,0 +1,21 @@
+@page
+@model AgenciaTurismo.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+<h1>@Model.Titulo</h1>
+<p>Parte 1 · Delegates e eventos</p>
+<nav aria-label="Exercícios da Parte 1" class="atalhos">
+    <a asp-page="/Precos">Simular preço do pacote</a>
+</nav>
+<p>Parte 2 · Cadastros e anotações</p>
+<nav aria-label="Exercícios da Parte 2" class="atalhos">
+    <a asp-page="/CreateCliente">Cadastrar cliente</a>
+    <a asp-page="/CreatePacoteTuristico">Cadastrar e consultar pacotes</a>
+    <a asp-page="/CreateReserva">Cadastrar reserva</a>
+    <a asp-page="/ViewNotes">Anotações da agência</a>
+</nav>
+<p>Partes 3 e 4 · Banco de dados e cidades</p>
+<nav aria-label="Cidades de destino" class="atalhos">
+    <a asp-page="/Cidades/Index">Gerenciar cidades de destino</a>
+</nav>

@@ -1,0 +1,46 @@
+@page "{id:int}"
+@model AgenciaTurismo.Web.Pages.PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = Model.Pacote.Titulo;
+    int vagas = Model.Pacote.VagasDisponiveis;
+}
+<a asp-page="/CreatePacoteTuristico">Voltar aos pacotes</a>
+<h1>@Model.Pacote.Titulo</h1>
+<dl>
+    <dt>Código do pacote</dt><dd>@Model.Pacote.Id</dd>
+    <dt>Data de saída</dt><dd>@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</dd>
+    <dt>Diária</dt><dd>@Model.Pacote.Preco.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</dd>
+    <dt>Capacidade</dt><dd>@Model.Pacote.CapacidadeMaxima</dd>
+    <dt>Vagas disponíveis</dt><dd>@vagas</dd>
+</dl>
+<h2>Destinos</h2>
+<ul>
+    @foreach (var cidade in Model.Pacote.Destinos)
+    {
+        <li>@cidade.Nome · @cidade.PaisDestino?.Nome @(cidade.IsDeleted ? "(arquivada)" : "")</li>
+    }
+</ul>
+<h2>Reservas confirmadas</h2>
+@if (Model.Pacote.Reservas.Count == 0)
+{
+    <p>Nenhuma reserva confirmada.</p>
+}
+else
+{
+    <ul>
+    @foreach (var reserva in Model.Pacote.Reservas)
+    {
+        <li>
+            @reserva.Cliente.Nome · @reserva.DataReserva.ToString("dd/MM/yyyy HH:mm")
+            @if (reserva.QuantidadeDiarias.HasValue && reserva.ValorTotal.HasValue)
+            {
+                <span> · @reserva.QuantidadeDiarias diária(s) · @reserva.ValorTotal.Value.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</span>
+            }
+        </li>
+    }
+    </ul>
+}
+@if (vagas > 0 && Model.Pacote.DataInicio > DateOnly.FromDateTime(DateTime.Today))
+{
+    <a asp-page="/CreateReserva" asp-route-pacoteId="@Model.Pacote.Id">Reservar este pacote</a>
+}

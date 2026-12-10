@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <main>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form class="sessao" method="post" asp-page="/Login" asp-page-handler="Sair">
+                <a asp-page="/Index">Início</a>
+                <span>@User.Identity.Name</span>
+                <button type="submit">Sair</button>
+            </form>
+        }
+        else if (ViewContext.RouteData.Values["page"]?.ToString() != "/Login")
+        {
+            <a asp-page="/Login">Entrar</a>
+        }
+        @if (TempData["Mensagem"] is string mensagem)
+        {
+            <p class="aviso @TempData["MensagemTipo"]" role="status">@mensagem</p>
+        }
+        @RenderBody()
+        @await RenderSectionAsync("Scripts", required: false)
+    </main>
+</body>
+</html>
